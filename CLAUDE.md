@@ -436,6 +436,17 @@ If the user's approach seems problematic:
 | **Frontend** | Direct edit to visual/styling code (logic changes OK) |
 | **Debugging** | Shotgun debugging, random changes |
 
+## Bash Command Hygiene
+
+Avoid shell constructs that trigger permission prompts. Prefer dedicated tools and simple commands.
+
+- **`$()` command substitution**: Triggers "command substitution" permission prompt. Avoid when possible:
+  - For multi-line git commits: use the Write tool to create a temp file, then `git commit -F /tmp/commit-msg.txt` instead of `git commit -m "$(cat <<'EOF' ...)"`.
+  - For capturing command output: prefer using separate Bash calls and passing results between them, or use dedicated tools (Grep, Glob, Read) instead of subshells.
+  - As a last resort when no alternative exists, `$()` is acceptable — but exhaust other options first.
+- **Quoted separators**: Never use quoted strings as visual separators (e.g., `echo "---"` between commands). Use parallel tool calls or plain `&&` chains instead.
+- **Quoted flag arguments**: Avoid unnecessary quoted arguments in Bash commands — they trigger "quoted characters in flag names" prompts.
+
 ## Soft Guidelines
 
 - Prefer existing libraries over new dependencies
