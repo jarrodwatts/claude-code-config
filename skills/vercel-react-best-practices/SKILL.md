@@ -1,6 +1,13 @@
 ---
 name: vercel-react-best-practices
-description: React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring React/Next.js code to ensure optimal performance patterns. Triggers on tasks involving React components, Next.js pages, data fetching, bundle optimization, or performance improvements.
+description: >
+  Guides React and Next.js performance optimization using Vercel Engineering
+  patterns. Implements code splitting, lazy loading, parallel data fetching,
+  re-render reduction, and bundle size optimization. Use when writing or
+  reviewing React/Next.js code, fixing slow page loads, reducing bundle size,
+  improving Core Web Vitals, optimizing render performance, or refactoring
+  data fetching. Triggers on React components, Next.js pages, Suspense
+  boundaries, SWR usage, dynamic imports, or performance improvements.
 ---
 
 # Vercel React Best Practices
@@ -100,22 +107,37 @@ Reference these guidelines when:
 - `advanced-event-handler-refs` - Store event handlers in refs
 - `advanced-use-latest` - useLatest for stable callback refs
 
+## Workflow
+
+1. Start with CRITICAL rules (`async-*`, `bundle-*`) — these have the highest impact
+2. Apply HIGH/MEDIUM rules as relevant to the code being touched
+3. Verify with `next build` output (bundle size) or Lighthouse (Core Web Vitals)
+
+### Key patterns
+
+Parallelize independent fetches (CRITICAL):
+
+```tsx
+// before: sequential waterfall
+const user = await getUser(id);
+const posts = await getPosts(id);
+
+// after: parallel
+const [user, posts] = await Promise.all([getUser(id), getPosts(id)]);
+```
+
+Avoid barrel imports (CRITICAL):
+
+```tsx
+// before: pulls in entire barrel
+import { Button } from '@/components';
+
+// after: direct import, tree-shakeable
+import { Button } from '@/components/Button';
+```
+
 ## How to Use
 
-Read individual rule files for detailed explanations and code examples:
-
-```
-rules/async-parallel.md
-rules/bundle-barrel-imports.md
-rules/_sections.md
-```
-
-Each rule file contains:
-- Brief explanation of why it matters
-- Incorrect code example with explanation
-- Correct code example with explanation
-- Additional context and references
-
-## Full Compiled Document
+Read individual rule files in `rules/` for detailed explanations and code examples. Each file contains why it matters, incorrect vs correct examples, and references.
 
 For the complete guide with all rules expanded: `AGENTS.md`
