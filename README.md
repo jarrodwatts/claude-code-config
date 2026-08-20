@@ -76,6 +76,8 @@ Scripts triggered by Claude Code events.
 | `check-comments.py` | PostToolUse (Write/Edit) | Validates comment policy |
 | `todo-enforcer.sh` | Stop | Ensures todos are tracked |
 
+For more hook examples and ideas, check out [awesome-claude-code-hooks](https://github.com/loqimean/awesome-claude-code-hooks), a curated list of hooks for Claude Code.
+
 ### CLAUDE.md
 
 Personal global instructions loaded into every session.
